@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="relative bg-gray-900 h-[80vh] min-h-[500px] md:h-[90vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 bg-gradient-to-r from-jb-dark via-jb-red/40 to-transparent z-10"></div>
+        <img src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?auto=format&fit=crop&q=80&w=2070"
+            class="w-full h-full object-cover object-center" alt="JB Collections Premium Fashion">
+    </div>
+
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white w-full">
+        <div class="max-w-3xl">
+            <h2 class="text-jb-silver font-bold tracking-[0.3em] uppercase text-[9px] md:text-xs mb-4">Owerri's Finest Men's Boutique</h2>
+            <h1 class="font-display text-4xl sm:text-6xl md:text-8xl font-black mb-6 md:mb-8 leading-[1.05] md:leading-[0.95]">
+                STYLE IS <br> <span class="logo-gradient">POWER.</span>
+            </h1>
+
+            <form action="{% url 'store:search' %}" method="GET" class="relative w-full max-w-xl mb-8 md:mb-10 group">
+                <input type="text" name="q" placeholder="Search Shoes, Wears, Jewelry..." 
+                    class="w-full bg-white/10 backdrop-blur-xl border border-white/20 py-4 md:py-6 pl-5 pr-14 rounded-xl md:rounded-2xl text-xs md:text-sm font-medium placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-jb-glow transition-all">
+                <button type="submit" class="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 p-2 text-jb-silver hover:text-jb-glow hover:scale-110 transition-all">
+                    <svg class="w-5 h-5 md:w-7 md:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                <a href="#shop" class="bg-jb-red text-white px-8 md:px-10 py-3.5 md:py-4 rounded-md font-black uppercase text-[10px] md:text-[11px] tracking-widest hover:bg-jb-red-bright transition-all text-center border border-white/10 shadow-lg">
+                    Explore Shop
+                </a>
+                <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" class="bg-white/10 backdrop-blur-md border border-white/20 px-8 md:px-10 py-3.5 md:py-4 rounded-md font-black uppercase text-[10px] md:text-[11px] tracking-widest hover:bg-jb-silver hover:text-jb-dark transition-all text-center">
+                    WhatsApp Chat
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-10 border-b border-gray-100 bg-white">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div class="flex items-center space-x-4">
+            <span class="text-jb-red font-black text-xl md:text-2xl font-display">01.</span>
+            <div>
+                <h4 class="font-bold text-[10px] uppercase tracking-wider">Owerri Pickup</h4>
+                <p class="text-[10px] text-gray-500">Visit our store to feel the quality.</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4 md:border-l border-gray-100 md:pl-8">
+            <span class="text-jb-red font-black text-xl md:text-2xl font-display">02.</span>
+            <div>
+                <h4 class="font-bold text-[10px] uppercase tracking-wider">Nationwide Delivery</h4>
+                <p class="text-[10px] text-gray-500">Fast shipping to all 36 states.</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4 md:border-l border-gray-100 md:pl-8">
+            <span class="text-jb-red font-black text-xl md:text-2xl font-display">03.</span>
+            <div>
+                <h4 class="font-bold text-[10px] uppercase tracking-wider">Best Prices</h4>
+                <p class="text-[10px] text-gray-500">Premium style, no luxury markup.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-12 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {% for cat in categories %}
+            <a href="{% url 'store:category_detail' cat.slug %}" class="relative block h-40 md:h-56 rounded-xl md:rounded-2xl overflow-hidden group">
+                {% if cat.image %}
+                <img src="{{ cat.image.url }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                {% else %}
+                <div class="w-full h-full bg-jb-dark"></div>
+                {% endif %}
+                <div class="absolute inset-0 bg-jb-red/40 group-hover:bg-jb-red/60 flex items-center justify-center p-4 transition-colors">
+                    <h4 class="text-white font-display font-black uppercase text-lg md:text-2xl tracking-tighter">{{ cat.name }}</h4>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="shop" class="py-12 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-10 md:mb-16 gap-4">
+        <div>
+            <h3 class="font-display text-3xl md:text-5xl font-black text-jb-dark tracking-tighter uppercase">New Arrivals</h3>
+            <div class="h-1.5 w-20 bg-jb-red mt-2"></div>
+        </div>
+        <p class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-gray-400">Restocked every Friday</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-10 md:gap-x-8 md:gap-y-16">
+        {% for product in products %}
+        <div class="group">
+            <div class="relative aspect-[3/4] overflow-hidden bg-gray-50 rounded-xl md:rounded-2xl mb-4 border border-gray-100">
+                <img src="{{ product.main_image.url }}" alt="{{ product.name }}"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+
+                {% if product.old_price %}
+                <div class="absolute top-3 left-3 md:top-4 md:left-4 bg-jb-silver text-jb-dark text-[7px] md:text-[9px] font-black px-2 py-0.5 md:py-1 rounded-sm uppercase tracking-widest z-10 shadow-md">
+                    OFFER
+                </div>
+                {% endif %}
+
+                <div class="absolute inset-x-3 bottom-3 md:inset-x-4 md:bottom-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 hidden md:block">
+                    <a href="{% url 'store:product_detail' product.slug %}" class="w-full bg-white text-jb-dark py-3 flex items-center justify-center font-black text-[10px] uppercase tracking-widest rounded-md shadow-xl border-b-2 border-jb-red">
+                        View Details
+                    </a>
+                </div>
+                
+                <a href="{% url 'store:product_detail' product.slug %}" class="absolute inset-0 md:hidden z-10"></a>
+            </div>
+
+            <div class="text-start px-1">
+                <p class="text-[8px] md:text-[9px] text-jb-red font-bold uppercase tracking-widest mb-1">{{ product.category.name }}</p>
+                <h4 class="font-bold text-gray-900 text-xs md:text-base mb-1 truncate leading-tight group-hover:text-jb-red transition-colors">
+                    <a href="{% url 'store:product_detail' product.slug %}">{{ product.name }}</a>
+                </h4>
+                <div class="flex items-center gap-2">
+                    <span class="text-sm md:text-lg font-black text-jb-red">₦{{ product.price }}</span>
+                    {% if product.old_price %}
+                    <span class="text-[10px] md:text-xs text-gray-300 line-through">₦{{ product.old_price }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full py-20 text-center border-2 border-dashed border-gray-100 rounded-3xl">
+            <p class="text-gray-400 font-bold uppercase tracking-widest text-[10px]">Restocking the shelves... Check back shortly.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 mb-20">
+    <div class="bg-jb-red p-8 md:p-24 rounded-3xl md:rounded-[3rem] text-center relative overflow-hidden shadow-2xl">
+        <div class="absolute top-0 right-0 w-32 h-32 md:w-64 md:h-64 bg-jb-silver/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+        
+        <h3 class="text-white font-display text-3xl md:text-6xl font-black mb-6 relative z-10 uppercase tracking-tighter leading-tight">
+            Ready to <br class="md:hidden"> <span class="logo-gradient underline decoration-white/20 underline-offset-4 md:underline-offset-8">Upgrade?</span>
+        </h3>
+        <p class="text-white/70 text-[10px] md:text-base max-w-xl mx-auto mb-10 leading-relaxed px-4">
+            Visit our Benin showroom or message us for bulk orders, price inquiries, and 24/7 delivery tracking.
+        </p>
+        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" 
+           class="inline-block bg-white text-jb-red px-10 md:px-12 py-4 md:py-5 rounded-md font-black uppercase text-[10px] md:text-xs tracking-widest hover:bg-jb-silver transition-all shadow-glow glow-accent">
+            Direct WhatsApp Link
+        </a>
+    </div>
+</section>
+{% endblock %}

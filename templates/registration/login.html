@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-gray-50 min-h-[80vh] flex items-center justify-center py-20 px-6">
+    <div class="max-w-md w-full">
+        
+        <div class="text-center mb-10">
+            <span class="text-[10px] font-black uppercase tracking-[0.5em] text-jb-red mb-4 block">Secure Access</span>
+            <h1 class="font-display text-4xl font-black text-jb-dark uppercase tracking-tighter leading-none">Vicodic</h1>
+            <p class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mt-3">Personnel Login Only</p>
+        </div>
+
+        <div class="bg-white border border-gray-100 shadow-2xl rounded-sm overflow-hidden">
+            <div class="h-1.5 w-full bg-jb-dark"></div>
+
+            <form method="POST" class="p-10 space-y-8">
+                {% csrf_token %}
+                
+                <style>
+                    .auth-input {
+                        width: 100%;
+                        padding: 1.25rem 1rem;
+                        background-color: #f9fafb;
+                        border: 1px solid #e5e7eb;
+                        border-radius: 0.125rem;
+                        font-size: 0.875rem;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                        letter-spacing: 0.05em;
+                        transition: all 0.3s ease;
+                    }
+                    .auth-input:focus {
+                        outline: none;
+                        border-color: #8B0000;
+                        background-color: #fff;
+                        box-shadow: 0 0 0 1px #8B0000;
+                    }
+                    .auth-label {
+                        display: block;
+                        font-size: 9px;
+                        font-weight: 900;
+                        text-transform: uppercase;
+                        letter-spacing: 0.3em;
+                        color: #9ca3af;
+                        margin-bottom: 0.75rem;
+                    }
+                </style>
+
+                <div>
+                    <label class="auth-label">Administrator ID</label>
+                    <input type="text" name="username" class="auth-input" placeholder="USERNAME" required>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="auth-label mb-0">Security Key</label>
+                    </div>
+                    <input type="password" name="password" class="auth-input" placeholder="••••••••" required>
+                </div>
+
+                {% if form.errors %}
+                <div class="bg-red-50 border-l-4 border-jb-red p-4">
+                    <p class="text-[10px] font-black text-jb-red uppercase tracking-widest">
+                        Access Denied: Invalid Credentials
+                    </p>
+                </div>
+                {% endif %}
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-jb-dark text-white py-5 rounded-sm font-black uppercase tracking-[0.3em] text-[11px] hover:bg-jb-red transition-all shadow-lg active:scale-[0.98]">
+                        Authorize Entry
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <p class="text-center mt-10 text-[9px] text-gray-400 font-bold uppercase tracking-[0.2em]">
+            Authorized Personnel Only — Unauthorized Access is Prohibited
+        </p>
+    </div>
+</div>
+{% endblock %}

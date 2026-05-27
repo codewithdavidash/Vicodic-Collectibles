@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="bg-gray-50 min-h-screen py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6">
+            <div>
+                <span class="text-[10px] font-black uppercase tracking-[0.4em] text-jb-red mb-2 block">Administrative Portal</span>
+                <h1 class="font-display text-3xl md:text-5xl font-black text-jb-dark uppercase tracking-tighter leading-none">Management</h1>
+                <p class="text-gray-400 text-[11px] font-bold uppercase tracking-widest mt-3">Welcome, Vicodic. Monitor your premium inventory below.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="{% url 'store:add_product' %}" class="flex-1 md:flex-none bg-jb-dark text-white px-8 py-4 rounded-sm font-black uppercase text-[10px] tracking-[0.2em] hover:bg-jb-red transition-all text-center shadow-lg">
+                    + New Entry
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 mb-12 bg-gray-200 border border-gray-200">
+            <div class="bg-white p-10">
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-[0.3em] mb-4">Total Pieces</p>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-5xl font-display font-black text-jb-dark leading-none">{{ products.count }}</span>
+                    <span class="text-[10px] font-black text-jb-red uppercase tracking-widest">Units</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-10">
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-[0.3em] mb-4">Active Lines</p>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-5xl font-display font-black text-jb-dark leading-none">{{ categories.count }}</span>
+                    <span class="text-[10px] font-black text-jb-red uppercase tracking-widest">Series</span>
+                </div>
+            </div>
+
+            <div class="bg-jb-dark p-10 relative overflow-hidden group">
+                <div class="relative z-10">
+                    <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.3em] mb-4">Network Status</p>
+                    <div class="flex items-center gap-3">
+                        <span class="w-2 h-2 bg-jb-red rounded-full"></span>
+                        <span class="text-xl font-black text-white uppercase tracking-tighter">Live Showroom</span>
+                    </div>
+                </div>
+                <div class="absolute right-[-10px] bottom-[-10px] opacity-5 group-hover:scale-110 transition-transform duration-1000">
+                    <img src="{% static 'images/logo.png' %}" class="w-32 h-32 brightness-0 invert" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white border border-gray-100 shadow-sm overflow-hidden rounded-sm">
+            <div class="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-white">
+                <h2 class="text-xs font-black text-jb-dark uppercase tracking-[0.2em]">Inventory Log</h2>
+                <span class="text-[9px] font-bold text-gray-300 uppercase tracking-[0.3em]">Owerri Warehouse</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 border-b border-gray-100">
+                            <th class="px-8 py-5 text-[9px] font-black uppercase tracking-[0.2em] text-gray-400">Collectible</th>
+                            <th class="px-8 py-5 text-[9px] font-black uppercase tracking-[0.2em] text-gray-400">Valuation</th>
+                            <th class="px-8 py-5 text-[9px] font-black uppercase tracking-[0.2em] text-gray-400">Visibility</th>
+                            <th class="px-8 py-5 text-[9px] font-black uppercase tracking-[0.2em] text-gray-400 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50">
+                        {% for product in products %}
+                        <tr class="hover:bg-gray-50/50 transition-colors group">
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-5">
+                                    <div class="w-14 h-14 rounded-sm bg-gray-100 overflow-hidden border border-gray-100">
+                                        <img src="{{ product.main_image.url }}" class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all" alt="">
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-black text-jb-dark uppercase tracking-tight leading-none mb-1.5">{{ product.name }}</p>
+                                        <p class="text-[9px] font-bold text-jb-red uppercase tracking-[0.2em]">{{ product.category.name }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6">
+                                <span class="text-sm font-black text-jb-dark">₦{{ product.price }}</span>
+                            </td>
+                            <td class="px-8 py-6">
+                                {% if product.is_available %}
+                                <span class="inline-flex items-center px-3 py-1 rounded-sm text-[8px] font-black uppercase tracking-widest bg-jb-dark text-white">Public</span>
+                                {% else %}
+                                <span class="inline-flex items-center px-3 py-1 rounded-sm text-[8px] font-black uppercase tracking-widest bg-gray-100 text-gray-400">Private</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-8 py-6 text-right">
+                                <div class="flex justify-end gap-4">
+                                    <a href="{% url 'store:edit_product' product.id %}" class="text-gray-400 hover:text-jb-dark transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-width="2.5"/></svg>
+                                    </a>
+                                    <a href="{% url 'store:delete_product' product.id %}" class="text-gray-400 hover:text-jb-red transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-width="2.5"/></svg>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="px-8 py-24 text-center">
+                                <p class="text-gray-300 text-[10px] font-black uppercase tracking-[0.3em]">Vault is currently empty</p>
+                                <a href="{% url 'store:add_product' %}" class="text-jb-red text-[10px] font-black uppercase mt-4 inline-block border-b-2 border-jb-red pb-1">Initialize First Entry</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

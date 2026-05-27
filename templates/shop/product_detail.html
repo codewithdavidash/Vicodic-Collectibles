@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-white min-h-screen pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-16">
+        
+        <nav class="flex mb-8 text-[9px] font-black uppercase tracking-[0.3em] text-gray-300">
+            <a href="{% url 'store:index' %}" class="hover:text-jb-red transition-colors">Home</a>
+            <span class="mx-3 text-gray-200">/</span>
+            <a href="{% url 'store:category_detail' product.category.slug %}" class="hover:text-jb-red transition-colors">{{ product.category.name }}</a>
+            <span class="mx-3 text-gray-200">/</span>
+            <span class="text-jb-dark">{{ product.name }}</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+            
+            <div class="space-y-4">
+                <div class="aspect-[3/4] rounded-sm overflow-hidden bg-gray-50 border border-gray-100 shadow-sm relative">
+                    <img src="{{ product.main_image.url }}" 
+                         id="main-display-image"
+                         alt="{{ product.name }}" 
+                         class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+                
+                {% if product.additional_images.all %}
+                <div class="grid grid-cols-4 gap-3">
+                    <div class="aspect-square rounded-sm overflow-hidden border-2 border-jb-red cursor-pointer thumbnail-box transition-all">
+                        <img src="{{ product.main_image.url }}" class="w-full h-full object-cover" onclick="updateImage(this.src)">
+                    </div>
+                    {% for gallery in product.additional_images.all %}
+                    <div class="aspect-square rounded-sm overflow-hidden border border-gray-100 hover:border-jb-red transition-all cursor-pointer thumbnail-box">
+                        <img src="{{ gallery.image.url }}" class="w-full h-full object-cover" onclick="updateImage(this.src)">
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="flex flex-col">
+                <div class="mb-8">
+                    <span class="text-[10px] font-black uppercase tracking-[0.4em] text-jb-red mb-3 block">Premium Collectible</span>
+                    <h1 class="font-display text-3xl md:text-5xl font-black text-jb-dark uppercase tracking-tighter leading-none mb-6">
+                        {{ product.name }}
+                    </h1>
+                    
+                    <div class="flex items-center space-x-6">
+                        <span class="text-2xl md:text-3xl font-black text-jb-dark">₦{{ product.price }}</span>
+                        {% if product.old_price %}
+                        <span class="text-lg text-gray-300 line-through font-bold">₦{{ product.old_price }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-100 pt-8 mb-8">
+                    <h3 class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-4">Specifications</h3>
+                    <div class="text-gray-600 text-sm md:text-base leading-relaxed space-y-4 font-medium">
+                        {{ product.description|linebreaks }}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-px bg-gray-100 border border-gray-100 mb-10 overflow-hidden rounded-sm">
+                    <div class="flex flex-col items-start p-5 bg-white">
+                        <div class="text-jb-red mb-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-width="2.5"/></svg>
+                        </div>
+                        <span class="text-[9px] font-black uppercase tracking-widest text-jb-dark">Genuine Quality</span>
+                    </div>
+                    <div class="flex flex-col items-start p-5 bg-white">
+                        <div class="text-jb-red mb-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2.5"/></svg>
+                        </div>
+                        <span class="text-[9px] font-black uppercase tracking-widest text-jb-dark">Rapid Fulfillment</span>
+                    </div>
+                </div>
+
+                <div class="mt-auto space-y-4">
+                    <a href="https://wa.me/+2348112865725?text=I am interested in the {{ product.name }} (₦{{ product.price }})" 
+                       target="_blank"
+                       class="flex items-center justify-center w-full bg-jb-dark text-white py-5 rounded-sm text-xs font-black uppercase tracking-[0.2em] hover:bg-jb-red transition-all shadow-lg group">
+                        <svg class="w-4 h-4 mr-3 group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                        </svg>
+                        Secure via WhatsApp
+                    </a>
+                    <p class="text-center text-[9px] text-gray-400 font-bold uppercase tracking-[0.2em]">
+                        Connect directly with our Benin showroom
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        {% if related_products %}
+        <div class="mt-32 pt-16 border-t border-gray-100">
+            <h2 class="font-display text-xl font-black text-jb-dark uppercase tracking-[0.1em] mb-12">Related Collectibles</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                {% for related in related_products %}
+                <a href="{% url 'store:product_detail' related.slug %}" class="group">
+                    <div class="aspect-[3/4] rounded-sm overflow-hidden bg-gray-50 mb-4 border border-gray-50">
+                        <img src="{{ related.main_image.url }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h4 class="text-[10px] font-black text-jb-dark uppercase tracking-widest group-hover:text-jb-red transition-colors">{{ related.name }}</h4>
+                    <p class="text-xs font-bold text-gray-400 mt-1">₦{{ related.price }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function updateImage(src) {
+        const mainImg = document.getElementById('main-display-image');
+        mainImg.src = src;
+        
+        // Update active thumbnail border
+        const thumbs = document.querySelectorAll('.thumbnail-box');
+        thumbs.forEach(box => {
+            box.classList.remove('border-jb-red');
+            box.classList.add('border-gray-100');
+            if(box.querySelector('img').src === src) {
+                box.classList.add('border-jb-red');
+                box.classList.remove('border-gray-100');
+            }
+        });
+    }
+</script>
+{% endblock %}
